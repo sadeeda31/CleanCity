@@ -1,0 +1,394 @@
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5faf5;
+    color: #26382b;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background-color: white;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.logo {
+    color: #218838;
+    font-size: 26px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #218838;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background: linear-gradient(120deg, #e3f5e7, #c5e8ce);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #176b35;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    background-color: #218838;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #176b35;
+}
+
+.hero a,
+.service-box a {
+    display: inline-block;
+    padding: 12px 22px;
+    margin-top: 12px;
+    background-color: #218838;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.hero a:hover,
+.service-box a:hover {
+    background-color: #176b35;
+}
+
+.hero a.secondary-btn {
+    background-color: white;
+    color: #218838;
+    border: 1px solid #218838;
+    margin-left: 10px;
+}
+
+.hero a.secondary-btn:hover {
+    background-color: #e3f5e7;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 60px 10%;
+}
+
+.about h2,
+.services h2 {
+    color: #176b35;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.about p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* Services Section */
+.services {
+    text-align: center;
+    padding: 50px 8%;
+}
+
+.service-box {
+    display: inline-block;
+    vertical-align: top;
+    background-color: white;
+    padding: 30px;
+    margin: 15px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+    transition: 0.2s;
+}
+
+.service-box:hover {
+    box-shadow: 0 5px 18px #00000018;
+}
+
+.service-box h3 {
+    color: #218838;
+    margin-bottom: 12px;
+}
+
+/* Forms */
+form {
+    max-width: 500px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cbd8cc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #218838;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* Footer */
+footer {
+    background-color: #176b35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 5%;
+    }
+
+    .nav-links a {
+        margin: 5px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 50px 7%;
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .about,
+    .services {
+        padding: 40px 6%;
+    }
+
+    .service-box {
+        width: 100%;
+        margin: 12px 0;
+    }
+
+    .hero a.secondary-btn {
+        margin-left: 0;
+    }
+}
+
+/* Report Form Card */
+.form-card {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+/* Report Form */
+.form-card form {
+    max-width: 100%;
+    margin: 0;
+}
+
+/* GPS Button */
+#location-btn {
+    width: 100%;
+    margin-bottom: 15px;
+    background-color: #e3f5e7;
+    color: #176b35;
+    border: 1px solid #218838;
+}
+
+#location-btn:hover {
+    background-color: #c5e8ce;
+}
+
+/* GPS Message */
+#location-message {
+    font-size: 14px;
+    color: #176b35;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+/* Complaint Success Page */
+.success-card {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #e3f5e7;
+    color: #218838;
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 65px;
+}
+
+.success-card h2 {
+    color: #176b35;
+    margin-bottom: 15px;
+}
+
+.complaint-id {
+    background-color: #e3f5e7;
+    padding: 22px;
+    margin: 25px 0;
+    border-radius: 10px;
+}
+
+.complaint-id h1 {
+    color: #176b35;
+    font-size: 38px;
+    margin: 8px 0;
+}
+
+.success-card h3 {
+    color: #176b35;
+    margin-bottom: 12px;
+}
+
+.success-note {
+    margin: 20px 0;
+}
+
+.success-buttons a {
+    display: inline-block;
+    padding: 12px 22px;
+    margin: 8px 5px;
+    background-color: #218838;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.success-buttons a:hover {
+    background-color: #176b35;
+}
+
+.success-buttons .home-btn {
+    background-color: white;
+    color: #218838;
+    border: 1px solid #218838;
+}
+
+@media (max-width: 600px) {
+
+    .success-card {
+        padding: 22px;
+    }
+
+    .success-buttons a {
+        display: block;
+        margin: 10px 0;
+    }
+}
+/* Common Back to Home Button */
+
+.back-home-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 20px auto;
+    background-color: #218838;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.back-home-btn:hover {
+    background-color: #176b35;
+    color: white;
+}
+
+/* Center Back to Home Button */
+
+.back-home-container {
+    text-align: center;
+    margin: 20px auto;
+}

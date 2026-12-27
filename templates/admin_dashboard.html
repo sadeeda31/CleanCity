@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - CleanCity</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .total-card h3 { color: #176b35; }
+        .pending-card h3 { color: #d18b00; }
+        .progress-card h3 { color: #2467ad; }
+        .resolved-card h3 { color: #218838; }
+
+        .complaint-list {
+            margin-top: 40px;
+        }
+
+        .priority-label {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .high-priority {
+            background-color: #ffe0e0;
+            color: #b42318;
+        }
+
+        .normal-priority {
+            background-color: #e2f0ff;
+            color: #175a91;
+        }
+
+        .priority-form,
+        .status-form {
+            margin: 15px 0;
+        }
+
+        .priority-form select,
+        .status-form select {
+            padding: 8px;
+            margin: 8px 5px;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 20px 10px;
+            }
+
+            .stat-card h3 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">CleanCity Admin</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="about">
+
+        <h2>Municipal Admin Dashboard</h2>
+        <p>Monitor and manage citizen waste complaints.</p>
+
+        <!-- Dashboard Statistics -->
+        <div class="dashboard-stats">
+
+            <div class="stat-card total-card">
+                <h3>{{ total_complaints }}</h3>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="stat-card pending-card">
+                <h3>{{ pending_complaints }}</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card progress-card">
+                <h3>{{ in_progress_complaints }}</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card resolved-card">
+                <h3>{{ resolved_complaints }}</h3>
+                <p>Resolved</p>
+            </div>
+
+        </div>
+
+        <div class="complaint-list">
+
+            <h2>Submitted Complaints</h2>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p style="color: green; font-weight: bold;">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if complaints %}
+
+                {% for complaint in complaints %}
+
+                    <div class="service-box">
+
+                        <h3>Complaint #{{ complaint['id'] }}</h3>
+
+                        <!-- Priority Label -->
+                        <p>
+                            <strong>Priority:</strong>
+
+                            {% if complaint['priority'] == 'High' %}
+                                <span class="priority-label high-priority">
+                                    High Priority
+                                </span>
+                            {% else %}
+                                <span class="priority-label normal-priority">
+                                    Normal Priority
+                                </span>
+                            {% endif %}
+                        </p>
+
+                        <!-- Update Priority -->
+                        <form class="priority-form"
+                              method="POST"
+                              action="{{ url_for('update_priority', complaint_id=complaint['id']) }}">
+
+                            <label><strong>Set Priority:</strong></label>
+
+                            <select name="priority" required>
+
+                                <option value="Normal"
+                                    {% if complaint['priority'] == 'Normal' %}selected{% endif %}>
+                                    Normal
+                                </option>
+
+                                <option value="High"
+                                    {% if complaint['priority'] == 'High' %}selected{% endif %}>
+                                    High
+                                </option>
+
+                            </select>
+
+                            <button type="submit">
+                                Update Priority
+                            </button>
+
+                        </form>
+
+                        <hr>
+
+                        <p>
+                            <strong>Citizen Name:</strong>
+                            {{ complaint['citizen_name'] }}
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong>
+                            {{ complaint['phone'] }}
+                        </p>
+
+                        <p>
+                            <strong>Waste Category:</strong>
+                            {{ complaint['waste_category'] }}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            {{ complaint['description'] }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ complaint['location'] }}
+                        </p>
+
+                        <!-- GPS Coordinates -->
+                        <p>
+                            <strong>GPS Coordinates:</strong>
+
+                            {% if complaint['latitude'] is not none
+                                  and complaint['longitude'] is not none %}
+
+                                {{ complaint['latitude'] }},
+                                {{ complaint['longitude'] }}
+
+                            {% else %}
+
+                                GPS location not available.
+
+                            {% endif %}
+                        </p>
+
+                        <!-- Google Maps Link -->
+                        {% if complaint['latitude'] is not none
+                              and complaint['longitude'] is not none %}
+
+                            <p>
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query={{ complaint['latitude'] }},{{ complaint['longitude'] }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    View on Google Maps
+                                </a>
+                            </p>
+
+                        {% endif %}
+
+                        <!-- Current Status -->
+                        <p>
+                            <strong>Current Status:</strong>
+                            {{ complaint['status'] }}
+                        </p>
+
+                        <!-- Update Status -->
+                        <form class="status-form"
+                              method="POST"
+                              action="{{ url_for('update_status', complaint_id=complaint['id']) }}">
+
+                            <label><strong>Update Status:</strong></label>
+
+                            <select name="status" required>
+
+                                <option value="Pending"
+                                    {% if complaint['status'] == 'Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if complaint['status'] == 'In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved"
+                                    {% if complaint['status'] == 'Resolved' %}selected{% endif %}>
+                                    Resolved
+                                </option>
+
+                            </select>
+
+                            <button type="submit">
+                                Update Status
+                            </button>
+
+                        </form>
+
+                        <!-- Uploaded Image -->
+                        <p><strong>Uploaded Waste Image:</strong></p>
+
+                        <img
+                            src="{{ url_for('uploaded_file', filename=complaint['image']) }}"
+                            alt="Waste Image"
+                            width="200"
+                        >
+
+                        <!-- Delete Resolved Complaint -->
+                        {% if complaint['status'] == 'Resolved' %}
+
+                            <form method="POST"
+                                  action="{{ url_for('delete_complaint', complaint_id=complaint['id']) }}"
+                                  onsubmit="return confirm('Are you sure you want to permanently delete this resolved complaint?');">
+
+                                <button type="submit"
+                                        style="background-color: #dc3545; margin-top: 15px;">
+                                    Delete Complaint
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <p style="color: #777; margin-top: 15px;">
+                                Complaint can be deleted after it is marked Resolved.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No complaints have been submitted yet.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Back to Home -->
+        <div class="back-home-container">
+            <a href="{{ url_for('home') }}" class="back-home-btn">
+                ← Back to Home
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>CleanCity - Public Waste Collection Monitoring System</p>
+        <p>Keeping our community clean!</p>
+    </footer>
+
+</body>
+</html>

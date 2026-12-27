@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanCity | Cleaner Communities</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #183c2b;
+            background: #f8fcf8;
+        }
+
+        /* Navigation */
+        .cc-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: white;
+            box-shadow: 0 2px 12px #00000010;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cc-logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #176b35;
+            text-decoration: none;
+        }
+
+        .cc-nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .cc-nav-links a {
+            text-decoration: none;
+            color: #254b35;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cc-nav-links a:hover {
+            color: #218838;
+        }
+
+        /* Hero */
+        .cc-hero {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            padding: 70px 9%;
+            background:
+                radial-gradient(circle at 82% 35%, #a9dfa9 0, transparent 25%),
+                linear-gradient(120deg, #e6f6e8, #f7fcf5 65%, #d5efd8);
+            overflow: hidden;
+        }
+
+        .cc-hero-content {
+            max-width: 650px;
+        }
+
+        .cc-tag {
+            display: inline-block;
+            background: #d4eed8;
+            color: #176b35;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .cc-hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.12;
+            margin: 0 0 20px;
+            color: #124d2b;
+        }
+
+        .cc-hero h1 span {
+            color: #279447;
+        }
+
+        .cc-hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #456452;
+            max-width: 540px;
+        }
+
+        .cc-hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .cc-btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 8px;
+            background: #176b35;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cc-btn:hover {
+            background: #104c27;
+            transform: translateY(-2px);
+        }
+
+        .cc-btn-outline {
+            background: white;
+            color: #176b35;
+            border: 2px solid #176b35;
+        }
+
+        .cc-btn-outline:hover {
+            background: #e8f5e9;
+            color: #104c27;
+        }
+
+        .cc-hero-art {
+            margin-left: auto;
+            font-size: 150px;
+            text-align: center;
+            min-width: 250px;
+            filter: drop-shadow(0 12px 10px #00000012);
+        }
+
+        .cc-hero-art p {
+            font-size: 15px;
+            font-weight: bold;
+            color: #176b35;
+        }
+
+        /* General Sections */
+        .cc-section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .cc-section h2 {
+            font-size: 32px;
+            color: #176b35;
+            margin-bottom: 15px;
+        }
+
+        .cc-section-intro {
+            max-width: 700px;
+            margin: 0 auto 35px;
+            color: #607568;
+            line-height: 1.7;
+        }
+
+        /* About */
+        .cc-about {
+            background: white;
+        }
+
+        .cc-about-content {
+            max-width: 850px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #536b5b;
+        }
+
+        .cc-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .cc-value {
+            padding: 24px;
+            background: #eff8ef;
+            border-radius: 12px;
+        }
+
+        .cc-value .cc-icon {
+            font-size: 35px;
+        }
+
+        .cc-value h3 {
+            color: #176b35;
+            margin-bottom: 8px;
+        }
+
+        .cc-value p {
+            color: #607568;
+            line-height: 1.5;
+        }
+
+        /* How it works */
+        .cc-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: 35px auto 0;
+        }
+
+        .cc-step {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 13px;
+            border: 1px solid #e0eee2;
+            box-shadow: 0 4px 14px #00000008;
+        }
+
+        .cc-step-number {
+            width: 43px;
+            height: 43px;
+            line-height: 43px;
+            margin: 0 auto 15px;
+            background: #176b35;
+            color: white;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .cc-step h3 {
+            color: #176b35;
+        }
+
+        .cc-step p {
+            color: #607568;
+            line-height: 1.6;
+        }
+
+        /* Services */
+        .cc-services {
+            background: #edf7ee;
+        }
+
+        .cc-service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            margin: 35px auto 0;
+        }
+
+        .cc-service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: left;
+            box-shadow: 0 4px 15px #00000008;
+            transition: 0.3s;
+        }
+
+        .cc-service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #00000012;
+        }
+
+        .cc-service-card .cc-icon {
+            font-size: 38px;
+        }
+
+        .cc-service-card h3 {
+            color: #176b35;
+            font-size: 22px;
+        }
+
+        .cc-service-card p {
+            color: #607568;
+            line-height: 1.6;
+        }
+
+        .cc-service-card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #176b35;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .cc-service-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Call to action */
+        .cc-cta {
+            padding: 55px 8%;
+            text-align: center;
+            background: #176b35;
+            color: white;
+        }
+
+        .cc-cta h2 {
+            font-size: 30px;
+        }
+
+        .cc-cta p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .cc-cta .cc-btn {
+            background: white;
+            color: #176b35;
+        }
+
+        /* Footer */
+        .cc-footer {
+            background: #103d26;
+            color: white;
+            padding: 30px 8%;
+            text-align: center;
+        }
+
+        .cc-footer p {
+            margin: 8px 0;
+            color: #d5e9d9;
+        }
+
+        .cc-footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 750px) {
+            .cc-navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cc-nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .cc-hero {
+                padding: 55px 7%;
+                text-align: center;
+            }
+
+            .cc-hero-content {
+                margin: auto;
+            }
+
+            .cc-hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cc-hero-buttons {
+                justify-content: center;
+            }
+
+            .cc-hero-art {
+                display: none;
+            }
+
+            .cc-values,
+            .cc-steps,
+            .cc-service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cc-section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="cc-navbar">
+
+        <a href="{{ url_for('home') }}" class="cc-logo">
+            🌿 CleanCity
+        </a>
+
+        <div class="cc-nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#services">Services</a>
+            <a href="{{ url_for('admin_login') }}">Admin Login</a>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="cc-hero">
+
+        <div class="cc-hero-content">
+
+            <span class="cc-tag">
+                🌱 Towards a Cleaner Community
+            </span>
+
+            <h1>
+                Keep Our Community
+                <span>Clean!</span>
+            </h1>
+
+            <p>
+                Report uncollected garbage in your area,
+                share its location and help create a cleaner,
+                healthier environment for everyone.
+            </p>
+
+            <div class="cc-hero-buttons">
+
+                <a href="{{ url_for('report') }}" class="cc-btn">
+                    Report Waste →
+                </a>
+
+                <a href="{{ url_for('track') }}"
+                   class="cc-btn cc-btn-outline">
+                    Track Complaint →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="cc-hero-art">
+            🌍
+            <p>Cleaner Today, Greener Tomorrow</p>
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="cc-section cc-about">
+
+        <h2>About CleanCity</h2>
+
+        <p class="cc-about-content">
+            CleanCity is a Public Waste Collection Monitoring System
+            designed to help citizens report uncollected waste and
+            monitor complaint progress. By connecting citizen reports
+            with administrative action, our system aims to encourage
+            cleaner surroundings and responsible waste management.
+        </p>
+
+        <div class="cc-values">
+
+            <div class="cc-value">
+                <div class="cc-icon">🌿</div>
+                <h3>Cleaner Cities</h3>
+                <p>Encouraging proper waste reporting and collection.</p>
+            </div>
+
+            <div class="cc-value">
+                <div class="cc-icon">🤝</div>
+                <h3>Community Support</h3>
+                <p>Helping citizens participate in a cleaner environment.</p>
+            </div>
+
+            <div class="cc-value">
+                <div class="cc-icon">🌍</div>
+                <h3>Better Tomorrow</h3>
+                <p>Promoting environmental responsibility.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="cc-section">
+
+        <h2>How CleanCity Works</h2>
+
+        <p class="cc-section-intro">
+            A simple process that connects citizens with complaint management.
+        </p>
+
+        <div class="cc-steps">
+
+            <div class="cc-step">
+                <div class="cc-step-number">1</div>
+                <div class="cc-icon">📸</div>
+                <h3>Report Waste</h3>
+                <p>
+                    Submit complaint details, upload a waste image
+                    and share the location.
+                </p>
+            </div>
+
+            <div class="cc-step">
+                <div class="cc-step-number">2</div>
+                <div class="cc-icon">🛠️</div>
+                <h3>Admin Reviews</h3>
+                <p>
+                    The administrator reviews the complaint,
+                    assigns priority and updates its status.
+                </p>
+            </div>
+
+            <div class="cc-step">
+                <div class="cc-step-number">3</div>
+                <div class="cc-icon">📍</div>
+                <h3>Track Progress</h3>
+                <p>
+                    Citizens use their Complaint ID to check
+                    the latest status and priority.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="cc-section cc-services">
+
+        <h2>Our Services</h2>
+
+        <p class="cc-section-intro">
+            CleanCity makes waste complaint reporting and monitoring simple.
+        </p>
+
+        <div class="cc-service-grid">
+
+            <div class="cc-service-card">
+
+                <div class="cc-icon">🗑️</div>
+
+                <h3>Report Waste</h3>
+
+                <p>
+                    Report garbage in your neighbourhood with
+                    complaint details, images and GPS location.
+                </p>
+
+                <a href="{{ url_for('report') }}">
+                    Report Now →
+                </a>
+
+            </div>
+
+            <div class="cc-service-card">
+
+                <div class="cc-icon">🔎</div>
+
+                <h3>Track Complaint</h3>
+
+                <p>
+                    Enter your Complaint ID to view the latest
+                    complaint status and assigned priority.
+                </p>
+
+                <a href="{{ url_for('track') }}">
+                    Track Now →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cc-cta">
+
+        <h2>Let's Build a Cleaner Community!</h2>
+
+        <p>
+            Every responsible action makes a difference.
+            Report waste and help keep your surroundings clean.
+        </p>
+
+        <a href="{{ url_for('report') }}" class="cc-btn">
+            Submit a Complaint →
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="cc-footer">
+
+        <h2>🌿 CleanCity</h2>
+
+        <p>Public Waste Collection Monitoring System</p>
+
+        <p>Building a Cleaner Community Together.</p>
+
+        <p>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="{{ url_for('admin_login') }}">Admin Login</a>
+        </p>
+
+        <p>© CleanCity | Academic Project</p>
+
+    </footer>
+
+</body>
+</html>

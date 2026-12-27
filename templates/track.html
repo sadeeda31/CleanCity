@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint - CleanCity</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .priority-label {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .high-priority {
+            background-color: #ffe0e0;
+            color: #b42318;
+        }
+
+        .normal-priority {
+            background-color: #e2f0ff;
+            color: #175a91;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <h2 class="logo">CleanCity</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('report') }}">Report Waste</a>
+        </div>
+
+    </nav>
+
+    <!-- Track Complaint Section -->
+    <section class="about">
+
+        <h2>Track Your Complaint</h2>
+
+        <p>
+            Enter your Complaint ID to check the latest
+            status of your waste collection complaint.
+        </p>
+
+        <!-- Tracking Form -->
+        <form method="POST" action="{{ url_for('track') }}">
+
+            <label for="complaint_id">
+                <strong>Complaint ID</strong>
+            </label>
+
+            <br><br>
+
+            <input
+                type="number"
+                id="complaint_id"
+                name="complaint_id"
+                placeholder="Enter your Complaint ID"
+                min="1"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">Track Complaint</button>
+
+        </form>
+
+        <!-- Error Message -->
+        {% if message %}
+
+            <p style="color: red; font-weight: bold;">
+                {{ message }}
+            </p>
+
+        {% endif %}
+
+        <!-- Complaint Details -->
+        {% if complaint %}
+
+            <div class="service-box" style="margin-top: 30px;">
+
+                <h2>Complaint Details</h2>
+
+                <p>
+                    <strong>Complaint ID:</strong>
+                    #{{ complaint['id'] }}
+                </p>
+
+                <p>
+                    <strong>Citizen Name:</strong>
+                    {{ complaint['citizen_name'] }}
+                </p>
+
+                <p>
+                    <strong>Waste Category:</strong>
+                    {{ complaint['waste_category'] }}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ complaint['description'] }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ complaint['location'] }}
+                </p>
+
+                <!-- Assigned Priority -->
+                <h3>Complaint Priority</h3>
+
+                {% if complaint['priority'] == 'High' %}
+
+                    <p>
+                        <span class="priority-label high-priority">
+                            High Priority
+                        </span>
+                    </p>
+
+                    <p>
+                        Your complaint has been assigned
+                        high priority by the administrator.
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        <span class="priority-label normal-priority">
+                            Normal Priority
+                        </span>
+                    </p>
+
+                    <p>
+                        Your complaint has been assigned
+                        normal priority.
+                    </p>
+
+                {% endif %}
+
+                <!-- Complaint Status -->
+                <h3>Current Complaint Status</h3>
+
+                {% if complaint['status'] == 'Pending' %}
+
+                    <p style="color: #d97706; font-weight: bold;">
+                        ● Pending
+                    </p>
+
+                    <p>
+                        Your complaint has been received and is
+                        waiting for municipal action.
+                    </p>
+
+                {% elif complaint['status'] == 'In Progress' %}
+
+                    <p style="color: #2563eb; font-weight: bold;">
+                        ● In Progress
+                    </p>
+
+                    <p>
+                        The municipal authorities are working
+                        on your complaint.
+                    </p>
+
+                {% elif complaint['status'] == 'Resolved' %}
+
+                    <p style="color: green; font-weight: bold;">
+                        ● Resolved
+                    </p>
+
+                    <p>
+                        Your complaint has been marked as resolved.
+                        Thank you for helping keep our community clean!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Back to Home Button -->
+        <div class="back-home-container">
+
+            <a href="{{ url_for('home') }}" class="back-home-btn">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Public Waste Collection Monitoring System</p>
+        <p>Building a Cleaner Community Together.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+
+# Python virtual environment folders
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Database files (may contain complaint records)
+*.db
+*.sqlite3
+
+# Uploaded images and files
+uploads/*
+!uploads/.gitkeep
+
+# Environment variables and sensitive information
+.env
+.env.*
+
+# Visual Studio Code settings
+.vscode/
